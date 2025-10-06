@@ -1,4 +1,8 @@
 import React, { useState } from 'react';
+import { useCart } from '../Context';
+import Cart from './Cart';
+
+// Import all your images
 import imag from "./imag/bag.png";
 import imag1 from "./imag/das.png";
 import imag2 from "./imag/mark.png";
@@ -28,8 +32,6 @@ import image18 from "./image/partner-2.png";
 import image19 from "./image/partner-3.png";
 import image20 from "./image/partner-4.png";
 import image21 from "./image/partner-5.png";
-import { useCart } from '../Context';
-import Cart from './Cart';
 
 const Body = () => {
   const { addToCart, getCartItemsCount } = useCart();
@@ -109,238 +111,271 @@ const Body = () => {
   };
 
   return (
-    <div>
+    <div className="overflow-x-hidden">
       {/* Cart indicator */}
       <div 
-        className="fixed top-4 right-4 bg-lime-500 text-white px-3 py-1 rounded-full z-50 cursor-pointer"
+        className="fixed top-4 right-4 bg-lime-500 text-white px-3 py-2 rounded-full z-50 cursor-pointer text-sm md:text-base shadow-lg"
         onClick={() => setIsCartOpen(true)}
       >
-        Cart: {getCartItemsCount()} items
+        🛒 {getCartItemsCount()} items
       </div>
 
-      <div className="grid grid-cols-4 gap-4 p-4 justify-center items-center p-20 pl-40">
-        <div>
-          <div className="flex bg-purple-300 w-30 h-30 rounded-full justify-center items-center">
-            <div className="bg-purple-300 w-23 h-23 rounded-full flex justify-center items-center text-white p-5 border-[1px] border-gray-100">
-              <img src={imag} alt="" />
-            </div>
-          </div>
-          <div className="text-5x1 ml-3 mt-2">FREE SHIPPING</div>
-          <div className="text-sm mt-2 font-sm text-gray-600">ON ORDER OVER $100</div>
-        </div>
-
-        <div>
-          <div className="flex bg-yellow-600 w-30 h-30 rounded-full justify-center items-center">
-            <div className="bg-yellow-600 w-23 h-23 rounded-full flex justify-center items-center text-white p-5 border-[1px] border-gray-100">
-              <img src={imag} alt="" />
-            </div>
-          </div>
-          <div className="text-5x1 ml-3 mt-2">ALWAYS FRESH</div>
-          <div className="text-sm mt-2 font-sm text-gray-600 mr-2">PRODUCT WELL PACKAGE</div>
-        </div>
-
-        <div>
-          <div className="flex bg-blue-300 w-30 h-30 rounded-full justify-center items-center">
-            <div className="bg-blue-300 w-23 h-23 rounded-full flex justify-center items-center text-white p-5 border-[1px] border-gray-100">
-              <img src={imag} alt="" />
-            </div>
-          </div>
-          <div className="text-5x1 mt-2">SUPERIOR QUALITY</div>
-          <div className="text-sm mt-2 font-sm text-gray-600">QUALITY PRODUCTS</div>
-        </div>
-
-        <div>
-          <div className="flex bg-orange-300 w-30 h-30 rounded-full justify-center items-center">
-            <div className="bg-orange-300 w-23 h-23 rounded-full flex justify-center items-center text-white p-5 border-[1px] border-gray-100">
-              <img src={imag} alt="" />
-            </div>
-          </div>
-          <div className="text-5x1 ml-5 mt-2">SUPPORT</div>
-          <div className="text-sm mt-2 ml-3 font-sm text-gray-600">24/7 SUPPORT</div>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-3 gap-6 pl-20 pr-20">
-        <div className="bg-blue-500 h-70 w-33%">
-          <img src={image} alt="" />
-          <div className="mb-10">Fruits</div>
-        </div>
-        <div className="bg-white h-40 w-33%">
-          <div className="text-3xl font-semibold text-lime-500 ml-20">Vegetables</div>
-          <div className="text-gray-700 text-3x1 p-5 ml-10">Protect the health of every home</div>
-          <button className="ml-30 px-2 py-2 bg-lime-500 text-white rounded-lg hover:bg-white hover:text-lime-500 transition duration-50">
-            View Details
-          </button>
-          <img className="h-110 w-full" src={image3} alt="" />
-        </div>
-        <div className="bg-blue-500 h-70 w-33%">
-          <img className="h-70 w-33%" src={image2} alt="" />
-        </div>
-        <div className="bg-blue-500 h-70 w-33%">
-          <img className="h-70 w-33%" src={image4} alt="" />
-        </div>
-        <div className="h-10 w-33%"></div>
-        <div className="bg-blue-500 h-70 w-33%">
-          <img className="h-70 w-33%" src={image5} alt="" />
-        </div>
-      </div>
-
-      <div className="bg-white h-50 w-33% p-10">
-        <div className="text-1x1/2 font-semibold text-lime-500 ml-117">Featured Products</div>
-        <div className="text-black text-4xl font-bold ml-107">Our Products</div>
-        <div className="text-gray-700 text-3x1 p-5 ml-50">Far far away, behind the word mountains, far from the countries Vokalia and Consonantia</div>
-      </div>
-
-      {/* Updated Products Section with Add to Cart */}
-      <div className="grid grid-cols-4 gap-4 pl-20 pr-20">
-        {products.map(product => (
-          <div key={product.id} className="border-[2px] border-gray-200 relative">
-            <img className="h-70 w-full" src={product.image} alt={product.name} />
-            <div className="p-4">
-              <div className="font-semibold">{product.name}</div>
-              <div className="flex gap-2">
-                {product.originalPrice && (
-                  <div className="text-gray-500 line-through">${product.originalPrice.toFixed(2)}</div>
-                )}
-                <div className="text-lime-500">${product.price.toFixed(2)}</div>
+      {/* Features Section */}
+      <section className="py-8 px-4 md:px-8 lg:px-20">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+          {/* Feature 1 */}
+          <div className="text-center p-4">
+            <div className="flex justify-center mb-4">
+              <div className="bg-purple-300 w-20 h-20 rounded-full flex items-center justify-center">
+                <img src={imag} alt="Free Shipping" className="w-10 h-10" />
               </div>
             </div>
-            <button 
-              onClick={() => handleAddToCart(product)}
-              className="absolute bottom-2 right-2 bg-lime-500 text-white px-3 py-1 rounded hover:bg-lime-600 transition duration-200"
-            >
-              Add to Cart
-            </button>
+            <h3 className="text-lg font-semibold mb-2">FREE SHIPPING</h3>
+            <p className="text-gray-600 text-sm">ON ORDER OVER $100</p>
           </div>
-        ))}
-      </div>
 
-      <div className="bg-white h-50 w-33% p-15">
-        <div className="text-1x1/2 font-semibold text-lime-500 ml-140 mb-4">Testimony</div>
-        <div className="text-black text-5xl font-bold ml-70 mb-5">Our satisfied customer says</div>
-        <div className="text-gray-700 text-4x1 p-1 ml-80">Far far away, behind the word mountains, far from the countries Vokalia and</div>
-        <div className="text-gray-700 text-4x1 p-1 ml-90">Consonantia, there live the blind texts. Separated they live in</div>
-      </div>
+          {/* Feature 2 */}
+          <div className="text-center p-4">
+            <div className="flex justify-center mb-4">
+              <div className="bg-yellow-600 w-20 h-20 rounded-full flex items-center justify-center">
+                <img src={imag} alt="Always Fresh" className="w-10 h-10" />
+              </div>
+            </div>
+            <h3 className="text-lg font-semibold mb-2">ALWAYS FRESH</h3>
+            <p className="text-gray-600 text-sm">PRODUCT WELL PACKAGE</p>
+          </div>
 
-      <div className="flex justify-center items-center pr-10 w-full mt-15">
-        <div className="grid grid-cols-3 gap-60 p-20">
-          <div>
-            <img className="w-25 h-25 rounded-full ml-15" src={image14} alt="" />
-            <div className="w-70 text-center mr-10 mt-10 border-l-1 border-gray-500 pl-2 border-r-1 border-gray-500 pl-2">
-              Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.
+          {/* Feature 3 */}
+          <div className="text-center p-4">
+            <div className="flex justify-center mb-4">
+              <div className="bg-blue-300 w-20 h-20 rounded-full flex items-center justify-center">
+                <img src={imag} alt="Superior Quality" className="w-10 h-10" />
+              </div>
+            </div>
+            <h3 className="text-lg font-semibold mb-2">SUPERIOR QUALITY</h3>
+            <p className="text-gray-600 text-sm">QUALITY PRODUCTS</p>
+          </div>
+
+          {/* Feature 4 */}
+          <div className="text-center p-4">
+            <div className="flex justify-center mb-4">
+              <div className="bg-orange-300 w-20 h-20 rounded-full flex items-center justify-center">
+                <img src={imag} alt="Support" className="w-10 h-10" />
+              </div>
+            </div>
+            <h3 className="text-lg font-semibold mb-2">SUPPORT</h3>
+            <p className="text-gray-600 text-sm">24/7 SUPPORT</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Categories Grid */}
+      <section className="py-8 px-4 md:px-8 lg:px-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="relative rounded-lg overflow-hidden group">
+            <img src={image} alt="Fruits" className="w-full h-48 md:h-64 object-cover transition-transform group-hover:scale-105" />
+            <div className="absolute bottom-4 left-4 text-white font-semibold text-lg">Fruits</div>
+          </div>
+          
+          <div className="bg-white p-6 rounded-lg shadow-sm flex flex-col justify-between">
+            <div>
+              <h3 className="text-2xl md:text-3xl font-semibold text-lime-500 mb-4">Vegetables</h3>
+              <p className="text-gray-700 mb-6">Protect the health of every home</p>
+              <button className="px-6 py-2 bg-lime-500 text-white rounded-lg hover:bg-lime-600 transition duration-300">
+                View Details
+              </button>
+            </div>
+            <img src={image3} alt="Vegetables" className="w-full h-32 md:h-40 object-cover mt-4 rounded" />
+          </div>
+          
+          <div className="relative rounded-lg overflow-hidden group">
+            <img src={image2} alt="Category" className="w-full h-48 md:h-64 object-cover transition-transform group-hover:scale-105" />
+          </div>
+          
+          <div className="relative rounded-lg overflow-hidden group">
+            <img src={image4} alt="Category" className="w-full h-48 md:h-64 object-cover transition-transform group-hover:scale-105" />
+          </div>
+          
+          <div className="md:col-span-2 lg:col-span-1 relative rounded-lg overflow-hidden group">
+            <img src={image5} alt="Category" className="w-full h-48 md:h-64 object-cover transition-transform group-hover:scale-105" />
+          </div>
+        </div>
+      </section>
+
+      {/* Products Section */}
+      <section className="py-12 px-4 md:px-8 lg:px-20 bg-gray-50">
+        <div className="text-center mb-12">
+          <p className="text-lime-500 font-semibold mb-2">Featured Products</p>
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Our Products</h2>
+          <p className="text-gray-600 max-w-2xl mx-auto">
+            Far far away, behind the word mountains, far from the countries Vokalia and Consonantia
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8">
+          {products.map(product => (
+            <div key={product.id} className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
+              <div className="relative">
+                <img 
+                  src={product.image} 
+                  alt={product.name}
+                  className="w-full h-48 object-cover"
+                />
+                <button 
+                  onClick={() => handleAddToCart(product)}
+                  className="absolute bottom-3 right-3 bg-lime-500 text-white px-3 py-2 rounded-lg hover:bg-lime-600 transition duration-200 text-sm"
+                >
+                  Add to Cart
+                </button>
+              </div>
+              <div className="p-4">
+                <h3 className="font-semibold text-lg mb-2">{product.name}</h3>
+                <div className="flex items-center gap-2">
+                  {product.originalPrice && (
+                    <span className="text-gray-500 line-through text-sm">${product.originalPrice.toFixed(2)}</span>
+                  )}
+                  <span className="text-lime-500 font-bold">${product.price.toFixed(2)}</span>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Testimonials Section */}
+      <section className="py-12 px-4 md:px-8 lg:px-20">
+        <div className="text-center mb-12">
+          <p className="text-lime-500 font-semibold mb-2">Testimony</p>
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Our satisfied customer says</h2>
+          <p className="text-gray-600 max-w-3xl mx-auto">
+            Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {[image14, image15, image16].map((img, index) => (
+            <div key={index} className="text-center">
+              <img 
+                src={img} 
+                alt={`Customer ${index + 1}`} 
+                className="w-20 h-20 rounded-full mx-auto mb-6 object-cover"
+              />
+              <p className="text-gray-600 italic">
+                "Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts."
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Partners Section */}
+      <section className="py-12 px-4 md:px-8 lg:px-20 bg-gray-50">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 items-center">
+          {[image17, image18, image19, image20, image21].map((partner, index) => (
+            <div key={index} className="flex justify-center">
+              <img 
+                src={partner} 
+                alt={`Partner ${index + 1}`} 
+                className="h-12 md:h-16 object-contain grayscale hover:grayscale-0 transition duration-300"
+              />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Newsletter Section */}
+      <section className="py-12 px-4 md:px-8 lg:px-20 bg-yellow-50">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+            <div>
+              <h3 className="text-2xl md:text-3xl font-bold text-gray-800 mb-4">Subscribe to our Newsletter</h3>
+              <p className="text-gray-600">Get e-mail updates about our latest shops and special offers</p>
+            </div>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <input 
+                type="email" 
+                placeholder="Enter email address"
+                className="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-lime-500"
+              />
+              <button className="bg-lime-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-lime-600 transition duration-200 whitespace-nowrap">
+                Subscribe
+              </button>
             </div>
           </div>
-          <div>
-            <img className="w-25 h-25 rounded-full ml-15" src={image15} alt="" />
-            <div className="w-70 text-center mr-10 mt-10 border-l-1 border-gray-500 pl-2 border-r-1 border-gray-500 pl-2">
-              Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-white py-12 px-4 md:px-8 lg:px-20">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {/* Company Info */}
+            <div>
+              <h4 className="text-lg font-semibold mb-4">Vegefoods</h4>
+              <p className="text-gray-600 mb-4">
+                Far far away, behind the word mountains, far from the countries Vokalia and Consonantia.
+              </p>
+              <div className="flex gap-4">
+                <img src={imag5} alt="Social" className="h-6 w-6 cursor-pointer hover:opacity-70" />
+                <img src={imag4} alt="Social" className="h-6 w-6 cursor-pointer hover:opacity-70" />
+                <img src={imag6} alt="Social" className="h-6 w-6 cursor-pointer hover:opacity-70" />
+              </div>
+            </div>
+
+            {/* Menu */}
+            <div>
+              <h4 className="text-lg font-semibold mb-4">Menu</h4>
+              <ul className="space-y-2">
+                {['Shop', 'About', 'Journal', 'Contact Us'].map((item) => (
+                  <li key={item}>
+                    <a href="#" className="text-gray-600 hover:text-lime-500 transition duration-200">{item}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Help */}
+            <div>
+              <h4 className="text-lg font-semibold mb-4">Help</h4>
+              <div className="space-y-2">
+                <div className="text-gray-600">Shipping Information</div>
+                <div className="text-gray-600">Returns & Exchange</div>
+                <div className="text-gray-600">Privacy Policy</div>
+              </div>
+            </div>
+
+            {/* Contact */}
+            <div>
+              <h4 className="text-lg font-semibold mb-4">Have a Questions?</h4>
+              <div className="space-y-3">
+                <div className="flex items-start gap-3">
+                  <img src={imag1} alt="Address" className="h-4 w-4 mt-1" />
+                  <div className="text-gray-600 text-sm">
+                    203 Fake St. Mountain View, San Francisco, California, USA
+                  </div>
+                </div>
+                <div className="flex items-center gap-3">
+                  <img src={imag2} alt="Phone" className="h-4 w-4" />
+                  <div className="text-gray-600 text-sm">+2 392 3929 210</div>
+                </div>
+                <div className="flex items-center gap-3">
+                  <img src={imag3} alt="Email" className="h-5 w-5" />
+                  <div className="text-gray-600 text-sm">info@yourdomain.com</div>
+                </div>
+              </div>
             </div>
           </div>
-          <div>
-            <img className="w-25 h-25 rounded-full ml-15" src={image16} alt="" />
-            <div className="w-70 text-center mr-10 mt-10 border-l-1 border-gray-500 pl-2">
-              Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.
-            </div>
-          </div>
-        </div>
-      </div>
 
-      <div className="grid grid-cols-5 gap-20 p-20">
-        <div className="t">
-          <img src={image17} alt="" />
-        </div>
-        <div className="t">
-          <img src={image18} alt="" />
-        </div>
-        <div className="t">
-          <img src={image19} alt="" />
-        </div>
-        <div className="t">
-          <img src={image20} alt="" />
-        </div>
-        <div className="t">
-          <img src={image21} alt="" />
-        </div>
-      </div>
-
-      <div className="grid grid-cols-2 bg-yellow-50 p-15">
-        <div>
-          <div className="text-black text-3xl">Subscribe to our Newsletter</div>
-          <div className="text-gray-700 text-3x1 p-1">Get e-mail updates about our latest shops and special offers</div>
-        </div>
-        <div className="flex items-center gap-2">
-          <input 
-            type="email" 
-            placeholder="Enter email address"
-            className="p-3 bg-white border border-gray-300 rounded"
-          />
-          <button className="p-3 bg-lime-500 text-white rounded hover:bg-lime-600">
-            Subscribe
-          </button>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-4 bg-white p-20 w-full">
-        <div className="w-20%">
-          <div className="text-black text-2x1 font-semibold mb-5">Vegefoods</div>
-          <div>Far far away, behind the word</div>
-          <div>mountains, far from the</div>
-          <div>countries Vokalia and</div>
-          <div>Consonantia.</div>
-          <div className="flex gap-5 mt-7">
-            <img className="h-7 w-7" src={imag5} alt="" />
-            <img className="h-7 w-7" src={imag4} alt="" />
-            <img className="h-7 w-7" src={imag6} alt="" />
-          </div>
-        </div>
-
-        <div className="w-10%">
-          <div className="text-black text-2x1 font-semibold mb-5">Menu</div>
-          <div className="text-black text-1xl mt-4">Shop</div>
-          <div className="text-black text-1xl mt-4">About</div>
-          <div className="text-black text-1xl mt-4">Journal</div>
-          <div className="text-black text-1xl mt-4">Contact Us</div>
-        </div>
-
-        <div className="w-30%">
-          <div className="text-black text-2x1 font-semibold mb-5">Help</div>
-          <div className="flex gap-3">
-            <div className="text-black">Shipping Information</div>
-            <div className="text-black">FAQs</div>
-          </div>
-          <div className="flex gap-3">
-            <div className="text-black text-1xl mt-4">Returns & Exchange</div>
-            <div className="text-black text-1xl mt-4">Contact</div>
-          </div>
-          <div className="text-black text-1xl mt-4">Privacy Policy</div>
-        </div>
-
-        <div className="h-27 w-10%">
-          <div>
-            <div className="text-black text-2xl font-semibold mb-5">Have a Questions?</div>
-            <div className="flex gap-5">
-              <img className="h-4 w-4" src={imag1} alt="" />
-              <div className="text-black text-1xl mt-4">203 frfr St. Moououo</div>
-            </div>
-            <div className="text-black text-1xl">View, San Francisco,</div>
-            <div className="text-black text-1xl">California, Uss</div>
-            <div className="flex gap-3">
-              <img className="h-4 w-4" src={imag2} alt="" />
-              <div className="text-black text-1xl">+2 392 2229 210</div>
-            </div>
-            <div className="flex gap-3">
-              <img className="h-5 w-5" src={imag3} alt="" />
-              <div className="text-black text-1xl mt-4">info@yourdomain.com</div>
+          {/* Copyright */}
+          <div className="border-t border-gray-200 mt-8 pt-8 text-center">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-2 text-gray-600">
+              <span>Copyright ©2025 All rights reserved | This template is made with</span>
+              <img src={imag7} alt="Love" className="h-5 w-5 mx-1" />
+              <span>by jemila</span>
             </div>
           </div>
         </div>
-      </div>
-
-      <div className="flex w-full h-30 justify-center items-center">
-        <div>Copyright ©2025 All rights reserved | This template is made with </div>
-        <img className="h-5 w-5 mt-1" src={imag7} alt="" />
-        <div>by jemila</div>
-      </div>
+      </footer>
 
       {/* Cart Component */}
       <Cart isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} />
